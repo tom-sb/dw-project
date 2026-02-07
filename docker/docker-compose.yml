@@ -1,0 +1,41 @@
+services:
+  postgres_dw:
+    image: postgres:15
+    container_name: postgres_dw
+    environment:
+      POSTGRES_DB: dw
+      POSTGRES_USER: dw_user
+      POSTGRES_PASSWORD: dw_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_dw_data:/var/lib/postgresql/data
+      - ../sql:/sql
+      - ../data:/data 
+    restart: always
+    networks:
+      - dw_network
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin_dw
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@dw.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres_dw
+    networks:
+      - dw_network
+
+volumes:
+  postgres_dw_data:
+
+networks:
+  dw_network:
+    external: true
+
+    
+  
+
